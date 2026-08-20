@@ -24,3 +24,17 @@ jobs:
           echo "Running tests..."
           test -f index.html
           echo "Tests passed"
+
+      - name: Slack notification on success
+        if: success()
+        run: |
+          curl -X POST -H 'Content-type: application/json' \
+          --data '{"text":"CI Pipeline Successful!"}' \
+          ${{ secrets.SLACK_WEBHOOK_URL }}
+
+      - name: Slack notification on failure
+        if: failure()
+        run: |
+          curl -X POST -H 'Content-type: application/json' \
+          --data '{"text":"CI Pipeline Failed!"}' \
+          ${{ secrets.SLACK_WEBHOOK_URL }}
